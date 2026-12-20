@@ -48,17 +48,28 @@ Du väljer en av två appar. Båda hämtar data, sparar något i webbläsaren oc
 
 Appen ska vara liten. Det är typerna och vägen till en publicerad app som bedöms, inte antalet funktioner.
 
+
 ### Hinner jag?
 
-En app för den som pendlar. Appen visar nästa avgångar från dina hållplatser och säger vilka du hinner med.
+En app för den som pendlar. Appen visar nästa avgångar 
+från dina hållplatser och säger vilka du hinner med.
 
-Datan kommer från SL:s öppna API. Det svarar direkt i webbläsaren, utan nyckel.
+Datan kommer från SL:s öppna API.
+ Det svarar direkt i webbläsaren, utan nyckel.
 
 Appen ska:
+1.  Låta användaren söka upp en hållplats på namn och spara den, 
+    tillsammans med gångtiden dit i minuter. 
+    Det sparade ligger i `localStorage` och finns kvar efter omladdning.
 
-1. Låta användaren söka upp en hållplats på namn och spara den, tillsammans med gångtiden dit i minuter. Det sparade ligger i `localStorage` och finns kvar efter omladdning.
-2. Visa nästa avgångar för en sparad hållplats: linje, destination och tid. Det syns om en avgång är försenad eller inställd.
-3. Säga för varje avgång om användaren hinner: **Hinner**, **Spring** eller **Missar**. Appen räknar fram det från avgångens tid, klockan just nu och gångtiden.
+2.  Visa nästa avgångar för en sparad hållplats: 
+    linje, destination och tid. 
+    Det syns om en avgång är försenad eller inställd.
+
+3.  Säga för varje avgång om användaren hinner: 
+    **Hinner**, **Spring** eller **Missar**. 
+    Appen räknar fram det från avgångens tid, klockan just nu och gångtiden.
+
 
 ### Min vecka
 
@@ -72,16 +83,28 @@ Appen ska:
 2. Låta användaren spara evenemang till sin vecka och ta bort dem igen. Det sparade ligger i `localStorage` och finns kvar efter omladdning.
 3. Visa användarens vecka i tidsordning och varna när två sparade evenemang krockar i tid. Vissa evenemang saknar sluttid. Du bestämmer hur appen hanterar det.
 
+
 ### Gäller båda apparna
 
-Appen visar tydligt när den laddar, när något gick fel och när det inte finns något att visa.
+Appen visar tydligt när den laddar, 
+när något gick fel 
+och när det inte finns något att visa.
+
 
 ### Vill du göra mer?
 
-Det här är frivilligt. Det krävs varken för G eller VG. Bygg de tre sakerna först.
+Det här är frivilligt. 
+Det krävs varken för G eller VG. 
+Bygg de tre sakerna först.
 
-- **Hinner jag?** Filtrera avgångarna på trafikslag eller linje, uppdatera dem automatiskt, visa störningar eller dölj avgångar som användaren ändå missar.
+- **Hinner jag?** 
+Filtrera avgångarna på trafikslag eller linje, 
+uppdatera dem automatiskt, 
+visa störningar 
+eller dölj avgångar som användaren ändå missar.
+
 - **Min vecka.** Filtrera på kategori, visa vad veckan kostar, ladda ner veckan som en kalenderfil (`.ics`) eller låt användaren skriva en anteckning till ett evenemang.
+
 
 ## 3. Kom igång
 
@@ -103,16 +126,26 @@ Du får ändra, flytta och ta bort allt i startrepot, även exemplet.
 1. **Skapa ditt repo.** Gå till [startrepot](https://github.com/andreasjosef/u06-starter) och tryck på **Use this template**. Klona din kopia och kör `npm install` och `npm run dev`.
 2. **Följ exemplet.** Tryck på knappen i appen. Läs sedan de fem filerna i den ordning som README:n i startrepot anger. Följ typen `ListItem` från gränsen till sidan.
 3. **Välj app och titta på datan.** Öppna Network-fliken i DevTools och se vad som kommer tillbaka. README:n i startrepot beskriver datan för båda apparna.
-4. **Gör exemplet till ditt.** Byt ut `ListItem` i `types.ts` mot din första egna typ: vad är ett evenemang eller en avgång i din app? Kompilatorn visar vad som måste följa med i `parse.ts` och `render.ts`.
-5. **Skriv planen** i README:n: vilken app du har valt, och tre till fem steg du tänker bygga den i.
-6. **Publicera** redan nu, till exempel på Netlify eller GitHub Pages. Då vet du att det fungerar.
+4. **Gör exemplet till ditt.** 
+  Byt ut `ListItem` i `types.ts` mot din första egna typ: 
+  vad är ett evenemang eller en avgång i din app? 
+  Kompilatorn visar vad som måste följa med i `parse.ts` och `render.ts`.
+5. **Skriv planen** i README:n: 
+  vilken app du har valt, 
+  och tre till fem steg du tänker bygga den i.
+6. **Publicera** redan nu, 
+  till exempel på Netlify eller GitHub Pages. 
+  Då vet du att det fungerar.
 
 ### Sedan: ett steg i taget
 
-- Börja varje steg i `types.ts`. Ändra typen först, och låt kompilatorn visa vad som inte längre stämmer.
+- Börja varje steg i `types.ts`. Ändra typen först, 
+  och låt kompilatorn visa vad som inte längre stämmer.
 - Rätta felen ett i taget.
-- Gör en commit när något fungerar. Historiken ska visa hur appen växte fram.
-- Planen får ändras. Skriv då i README:n vad som ändrades och varför.
+- Gör en commit när något fungerar. 
+  Historiken ska visa hur appen växte fram.
+- Planen får ändras. 
+  Skriv då i README:n vad som ändrades och varför.
 
 ### AI-verktyg
 
@@ -141,8 +174,10 @@ Använd listan som en checklista innan du lämnar in.
 
 ### Gränsen
 
-- Appens egna typer ligger i `src/types.ts`. Andra filer importerar dem därifrån.
-- Allt som kommer utifrån går genom `src/parse.ts` innan det används. Det gäller både den hämtade datan och det som läses från `localStorage`.
+- Appens egna typer ligger i `src/types.ts`. 
+  Andra filer importerar dem därifrån.
+- Allt som kommer utifrån går genom `src/parse.ts` innan det används. 
+  Det gäller både den hämtade datan och det som läses från `localStorage`.
 - `state` innehåller bara appens egna typer, aldrig `unknown`.
 - Logiken ligger i egna moduler, skild från koden som ritar sidan.
 
@@ -213,9 +248,19 @@ Använd de här rubrikerna:
 
 Du uppfyller allt för G, och dessutom de här tre punkterna. VG handlar om kvalitet, inte om omfång. En liten app som uppfyller punkterna ger VG.
 
-1. **Alla sju delarna finns i koden.** Appen har också en intersection, en egen generisk funktion eller typ och minst två utility types, på ställen där de gör nytta. README:n länkar dit.
-2. **Inga genvägar förbi typsystemet.** Koden använder varken `as` (utom `as const`) eller `!`. Typen bevisas i stället med narrowing eller en type guard.
-3. **Gränsen håller.** Appen fungerar även när datan innehåller något oväntat, när nätet saknas och när någon har ändrat det sparade i DevTools. Användaren får veta vad som hände. I Min vecka kan du testa med `?source=trasig`.
+1. **Alla sju delarna finns i koden.** 
+  Appen har också en intersection, 
+  en egen generisk funktion eller typ 
+  och minst två utility types, 
+  på ställen där de gör nytta. 
+  README:n länkar dit.
+2. **Inga genvägar förbi typsystemet.** 
+  Koden använder varken `as` (utom `as const`) eller `!`. 
+  Typen bevisas i stället med narrowing eller en type guard.
+3. **Gränsen håller.** 
+  Appen fungerar även när datan innehåller något oväntat, 
+  när nätet saknas och när någon har ändrat det sparade i DevTools. 
+  Användaren får veta vad som hände. I Min vecka kan du testa med `?source=trasig`.
 
 ## 7. Inlämning och bedömning
 
@@ -224,11 +269,17 @@ Du lämnar in två länkar på Canvas, senast söndag 3 januari:
 1. Ditt repo på GitHub.
 2. Den publicerade appen.
 
-Så sätts betyget:
 
-- **G på mål 4:** de fyra delarna finns i koden, och README:n förklarar datans väg, de sju delarna och tre inställningar i `tsconfig.json`.
-- **G på mål 9:** appen är publicerad och uppfyller resten av kraven i avsnitt 4.
-- **VG på mål 9:** du uppfyller G och de tre punkterna i avsnitt 6.
+Så sätts betyget:
+- **G på mål 4:** 
+  de fyra delarna finns i koden, 
+  och README:n förklarar datans väg, 
+  de sju delarna och tre inställningar i `tsconfig.json`.
+- **G på mål 9:** 
+  appen är publicerad 
+  och uppfyller resten av kraven i avsnitt 4.
+- **VG på mål 9:** 
+  du uppfyller G och de tre punkterna i avsnitt 6.
 
 ## 8. Tider
 

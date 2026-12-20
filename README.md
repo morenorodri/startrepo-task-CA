@@ -62,7 +62,7 @@ Exemplet går genom fem filer. Läs dem i den här ordningen, och följ typen `L
 | 5 | `src/render.ts` | Ritar listan av `ListItem`. Den kontrollerar ingenting, för gränsen har redan gjort det. |
 
 Prova sedan att lägga till ett fält i `ListItem`, till exempel `place`, och kör `npm run check`. Kompilatorn pekar på gränsen, för där byggs raden. Rätta felet, och rita fältet i `render.ts`. Så arbetar du genom hela uppgiften.
-
+  
 ### Övriga filer
 
 | Fil | Vad den är till för |
