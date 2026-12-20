@@ -41,4 +41,70 @@
 // };
 
 
-console.log("test");
+// filter - select one of more transport/s 
+type Transport = "bus" | "tram" | "metro" | "train" | "ferry" | "ship" | "taxi";
+
+// Will you make it in time?
+type TimingStatus = "hinner" | "spring" | "missar";
+
+// action for saving, or remove from saved and delete button
+type SendAction = "save" | "remove" | "dismiss";
+
+// what user sends is throught input and select
+interface UserSend {
+    searchName: string; 
+    timeGapMinutes: string;
+}
+
+// label button
+interface LabelDeparture {
+    id: number;
+    userSend: UserSend[];
+    actions: SendAction[];
+}
+
+// list of departures
+interface Departure {
+    transport: string; 
+    line: string;
+    destination: string;
+    departureState: string; 
+    timeString: string;
+    scheduled: string;
+    expected: string;
+    timingStatus: TimingStatus[]; 
+    track: string;
+    errMessage?: string;
+}
+
+// main 
+interface DeparturesBoard {
+    stationName: string;
+    filterTransports: Transport[];
+    updatedTime: string;
+    filterMissed: boolean;
+    departures: Departure[];
+}
+
+
+
+
+
+
+
+
+
+
+
+
+interface departures {
+    transport: string;
+    line: string;
+    destination: string;
+    state: string;
+    time: string;
+    trace: string;
+    scheduled: string;
+    expected: string;
+};
+

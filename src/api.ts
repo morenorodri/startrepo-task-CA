@@ -40,10 +40,3 @@
 // //   const data: unknown = await response.json();
 // //   return data;
 // // }
-
-// function inputSearch(name) {
-//     console.log(name);
-// } 
-// inputSearch();
-
-console.log("test");

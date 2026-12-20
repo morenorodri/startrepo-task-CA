@@ -58,9 +58,11 @@ Datan kommer från SL:s öppna API.
  Det svarar direkt i webbläsaren, utan nyckel.
 
 Appen ska:
-1.  Låta användaren söka upp en hållplats på namn och spara den, 
+1.  Låta användaren söka upp en hållplats på namn 
+    och spara den, 
     tillsammans med gångtiden dit i minuter. 
-    Det sparade ligger i `localStorage` och finns kvar efter omladdning.
+    Det sparade ligger i `localStorage` 
+    och finns kvar efter omladdning.
 
 2.  Visa nästa avgångar för en sparad hållplats: 
     linje, destination och tid. 
