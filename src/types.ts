@@ -86,6 +86,11 @@ interface DeparturesBoard {
     departures: Departure[];
 }
 
+// used for sites.json
+export interface NewSites {
+    id: number;
+    name: string;
+}
 
 
 

@@ -40,3 +40,26 @@
 // //   const data: unknown = await response.json();
 // //   return data;
 // // }
+
+
+// definierar först en återanvändbar hjälpfunktion 
+// för att hämta JSON-data från en URL
+// och använder seda funktionen för att läsa in en fil
+// och ge datan en TypeScript-typ 
+
+// En generisk typparameter. Det betyder att den som anropar funktionen 
+// själv kan bestämma vilken typ svaret ska ha. 
+// Om ingen typ anges blir typen unknown (säkrare än any).
+
+// if (!response.ok): fetch kastar inte fel 
+// vid HTTP-fel som 404 (Not Found) eller 500 (Server Error). 
+// Därför kontrolleras response.ok manuellt 
+// så att funktionen kastar ett tydligt felmeddelande om något gick snett.
+export async function fetchJSON<T = unknown>(url: string): Promise<T> {
+    const response = await fetch(url);
+    if (!response.ok) {
+        throw new Error(`HTTP-error: ${response.status}, ${response.statusText}`);
+    }
+
+    return response.json() as T;
+}

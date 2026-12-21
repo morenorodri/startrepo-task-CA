@@ -98,3 +98,9 @@
 // // ---------- 4. Wiring – lyssna på vad användaren vill, anropa en action ----------
 
 // el.loadButton.addEventListener("click", () => void load());
+
+import { fetchJSON } from "./api";
+import type { NewSites } from "./types";
+
+const newSites: NewSites = await fetchJSON("/data/sites.json");
+console.log(newSites);
