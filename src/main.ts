@@ -100,14 +100,21 @@
 // el.loadButton.addEventListener("click", () => void load());
 
 
+
 import { fetchJSON } from "./api";
 import { parseNewSites } from "./parse";
+import { findSite } from "./utils";
+
 
 const SITES_PATH = "/data/sites.json";
+const SIM_SearchedName = "GLOBEN";
 
 async function main() {
     const sitesData = await fetchJSON(SITES_PATH);
     const validatedSites = parseNewSites(sitesData);
+    
+    const siteId = findSite(validatedSites, SIM_SearchedName);
+    console.log(siteId);
 }
 
 main();
