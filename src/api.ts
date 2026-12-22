@@ -55,6 +55,9 @@
 // vid HTTP-fel som 404 (Not Found) eller 500 (Server Error). 
 // Därför kontrolleras response.ok manuellt 
 // så att funktionen kastar ett tydligt felmeddelande om något gick snett.
+
+
+
 export async function fetchJSON<T = unknown>(url: string): Promise<T> {
     const response = await fetch(url);
     if (!response.ok) {

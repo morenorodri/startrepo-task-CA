@@ -60,3 +60,46 @@
 //   // Bara det appen använder följer med in. Resten av datan stannar utanför.
 //   return { id: raw.id, title: raw.title };
 // }
+
+
+
+import type { NewSites } from "./types";
+
+// Runtime-validering (typvakt) säkerställer att 
+// osäker API-data (unknown) faktiskt 
+// matchar strukturen NewSites[] innan den används.
+
+// 1. isRecord - Kollar om värdet är ett vanligt objekt
+// site is Record<string, unknown> är 
+// en type predicate (typvakt): 
+// om funktionen returnerar true vet 
+// TypeScript att site är ett nyckel-värde-objekt.
+function isRecord(site: unknown): site is Record<string, unknown> {
+    return typeof site === "object" && site !== null && !Array.isArray(site);
+}
+
+// 2. isNewSites – Kollar att fälten har rätt typ
+// Kräver först att site är ett objekt via isRecord.
+// Kontrollerar att id är ett ändligt tal (utesluter NaN och Infinity).
+// Kontrollerar att name är en sträng.
+function isNewSite(site: unknown): site is NewSites {
+    if (!isRecord(site)) return false;
+    if (typeof site.id !== "number" || !Number.isFinite(site.id)) return false;
+    if (typeof site.name !== "string") return false;
+
+    return true;
+}
+
+// 3. parseNewSites – Validerar arrayen och bygger ren data
+// Stoppar direkt om input inte är en array.
+// Loopar igenom varje element med map och kastar ett fel med index om något element inte klarar isNewSites.
+// Returnerar en ny array med bara { id, name } (strippar bort eventuella extra fält från API:et).
+export function parseNewSites(input: unknown): NewSites[] {
+    if (!Array.isArray(input)) throw new Error("Expected an array from the API");
+
+    return input.map((site, index) => {
+        if (!isNewSite(site)) throw new Error(`Invalid object at index ${index}`);
+
+        return { id: site.id, name: site.name };
+    });
+}
