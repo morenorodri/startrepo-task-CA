@@ -63,7 +63,7 @@
 
 
 
-import type { TimingMinutes, Departure, NewSites } from "./types";
+import type { shortcutDeparture, TimingMinutes, Departure, NewSites } from "./types";
 import { getTimingStatus } from "./utils";
 
 
@@ -161,4 +161,20 @@ export function parseDepartures(json: unknown, optMin: TimingMinutes): Departure
     return json.departures
         .map((dep) => mapDeparture(dep, optMin))
         .filter((dep): dep is Departure => dep !== null);
+}
+
+
+
+
+export function parseShortcutLab(
+    siteId: number, 
+    SIM_SearchedName: string, 
+    SIM_InputNumber: TimingMinutes
+): shortcutDeparture {
+    const walkMinutes = SIM_InputNumber.walkMinutes ?? 0;
+    return {
+        searchedName: SIM_SearchedName,
+        siteId,
+        gapMinutes: walkMinutes,
+    };
 }

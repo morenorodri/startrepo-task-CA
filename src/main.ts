@@ -102,7 +102,7 @@
 
 
 import { fetchJSON } from "./api";
-import { parseDepartures, parseNewSites } from "./parse";
+import { parseDepartures, parseNewSites, parseShortcutLab } from "./parse";
 import type { TimingMinutes } from "./types";
 import { findSite } from "./utils";
 
@@ -121,12 +121,17 @@ async function main() {
     const validatedSites = parseNewSites(sitesJSON);
     const siteId = findSite(validatedSites, SIM_SearchedName);
     
+    if (siteId !== undefined) {
+    // shortcut label, missing action
+    const validatedShortcutLab = parseShortcutLab(siteId, SIM_SearchedName, SIM_InputNumber); 
+    console.log(validatedShortcutLab);
+    }
+
     const depaturesUrl = DEPARTURES_URL.replace("{siteId}", String(siteId));
     const departuresJSON = await fetchJSON(depaturesUrl);
-
-    console.log(departuresJSON)
+    
+    // departure list
     const validatedDepartures = parseDepartures(departuresJSON, SIM_InputNumber);
-   
     console.log(validatedDepartures);
 }
 

@@ -44,41 +44,41 @@
 // filter - select one of more transport/s 
 type Transport = "bus" | "tram" | "metro" | "train" | "ferry" | "ship" | "taxi";
 
-// action for saving, or remove from saved and delete button
-type SendAction = "save" | "remove" | "dismiss";
-
 //* used for sites.json
 export interface NewSites {
     id: number;
     name: string;
 }
 
+// action for saving, or remove from saved and delete button
+type SendAction = "save" | "remove" | "dismiss";
+
 // what user sends is throught input and select
-interface UserSend {
-    id: number; // forgot type in id
-    searchedName: string; 
-    timeGapMinutes: string;
-}
+// interface UserSend {
+//     id: number;
+//     searchedName: string; 
+//     timeGapMinutes: string;
+// }
 
 // label button
-interface LabelDeparture {
-    itemId: number;
-    siteId: number; // 
-    userSend: UserSend[];
-    actions: SendAction[];
+export interface shortcutDeparture {
+    searchedName: string; 
+    siteId: number;
+    gapMinutes: number;
+    // actions: SendAction[];
 }
 
-// will you make it in time?
+//* will you make it in time?
 export type TimingStatus = "hinner" | "spring" | "missar" | "okänd";
 
-// minutes setting
+//* minutes setting
 export interface TimingMinutes {
     walkMinutes: number;
     runBufferMinutes?: number; 
     nowMs?: number;
 }
 
-// list of departures
+//* list of departures
 export interface Departure {
     transport: string; 
     line: string;
