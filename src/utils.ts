@@ -1,4 +1,4 @@
-import type { NewSites } from "./types";
+import type { NewSites, TimingMinutes, TimingStatus } from "./types";
 
 
 // Funktionen letar upp en sajt med 
@@ -28,4 +28,36 @@ export function findSite(
     ); 
     
     return site?.id
+}
+
+
+
+
+function parseTimeStampMs(value: string): number | null {
+    if (!value || value === "undefined") return null;
+    const ms = Date.parse(value);
+    return Number.isNaN(ms) ? null : ms  ;
+}
+
+export function getTimingStatus(
+    scheduled: string, 
+    expected: string, 
+    optMin: TimingMinutes
+): TimingStatus {
+    const rawWalk = Number.isFinite(optMin.walkMinutes) ? optMin.walkMinutes : 0;
+    const walkMinutes = Math.max(0, rawWalk);
+    const runBufferMinutes = optMin.runBufferMinutes ?? 2;
+    const nowMs = optMin.nowMs ?? Date.now();
+
+    const departuresMs = parseTimeStampMs(expected) ?? parseTimeStampMs(scheduled);
+    if (departuresMs === null) {
+        return "okänd"
+    }
+
+    const minutesUntilDepature = (departuresMs - nowMs) / 60_000;
+    const marginMinutes = minutesUntilDepature - walkMinutes;
+
+    if (marginMinutes < 0) return "missar";
+    if (marginMinutes <= runBufferMinutes) return "spring";
+    return "hinner";
 }

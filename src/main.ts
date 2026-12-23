@@ -102,14 +102,19 @@
 
 
 import { fetchJSON } from "./api";
-import { parseDespartures, parseNewSites } from "./parse";
+import { parseDepartures, parseNewSites } from "./parse";
+import type { TimingMinutes } from "./types";
 import { findSite } from "./utils";
 
 
 const DEPARTURES_URL = "https://transport.integration.sl.se/v1/sites/{siteId}/departures";
 const SITES_PATH = "/data/sites.json";
-const SIM_SearchedName = "T-centralen";
-const SIM_InputNumber = 5;
+const SIM_SearchedName = "Tystbergavägen";
+const SIM_InputNumber: TimingMinutes = {
+    walkMinutes: 5,
+    runBufferMinutes: 3,
+    nowMs: Date.now(),
+};
 
 async function main() {
     const sitesJSON = await fetchJSON(SITES_PATH);
@@ -120,9 +125,9 @@ async function main() {
     const departuresJSON = await fetchJSON(depaturesUrl);
 
     console.log(departuresJSON)
-    const validatedDespartures = parseDespartures(departuresJSON);
+    const validatedDepartures = parseDepartures(departuresJSON, SIM_InputNumber);
    
-    console.log(validatedDespartures);
+    console.log(validatedDepartures);
 }
 
 main();

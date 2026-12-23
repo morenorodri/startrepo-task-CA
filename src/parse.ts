@@ -63,7 +63,9 @@
 
 
 
-import type { Departure, NewSites } from "./types";
+import type { TimingMinutes, Departure, NewSites } from "./types";
+import { getTimingStatus } from "./utils";
+
 
 // Runtime-validering (typvakt) säkerställer att 
 // osäker API-data (unknown) faktiskt 
@@ -74,8 +76,8 @@ import type { Departure, NewSites } from "./types";
 // en type predicate (typvakt): 
 // om funktionen returnerar true vet 
 // TypeScript att site är ett nyckel-värde-objekt.
-function isRecord(site: unknown): site is Record<string, unknown> {
-    return typeof site === "object" && site !== null && !Array.isArray(site);
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 // 2. isNewSites – Kollar att fälten har rätt typ
@@ -113,7 +115,7 @@ export function parseNewSites(json: unknown): NewSites[] {
 
 // asString(value, fallback) – Säker strängkonvertering: 
 // returnerar value om det är en sträng, annars fallback ("undefined").
-function asString(value: unknown, fallback = "undefined"): string {
+function isString(value: unknown, fallback = ""): string {
     return typeof value === "string" ? value : fallback;
 }
 
@@ -121,18 +123,18 @@ function asString(value: unknown, fallback = "undefined"): string {
 // Kontrollerar först med isRecord(dep) att det är ett objekt, 
 // plockar ut fält som linje, destination, tider och spår, 
 // och returnerar null om indatan är ogiltig.
-function mapDeparture(dep: unknown): Departure | null {
+function mapDeparture(dep: unknown, optMin: TimingMinutes): Departure | null {
     if (!isRecord(dep)) return null;
 
-    const transport = isRecord(dep.line) ? asString(dep.line.transport_mode) : asString(dep.line);
-    const line = isRecord(dep.line) ? asString(dep.line.designation) : asString(dep.line);
-    const destination = asString(dep.destination);
-    const departureState = asString(dep.state);
-    const timeString = asString(dep.display);
-    const scheduled = asString(dep.scheduled);
-    const expected = asString(dep.expected);
-    const timingStatus = "";
-    const track = isRecord(dep.stop_point) ? asString(dep.stop_point.designation) : asString(dep.stop_point);
+    const transport = isRecord(dep.line) ? isString(dep.line.transport_mode) : isString(dep.line);
+    const line = isRecord(dep.line) ? isString(dep.line.designation) : isString(dep.line);
+    const destination = isString(dep.destination);
+    const departureState = isString(dep.state);
+    const timeString = isString(dep.display);
+    const scheduled = isString(dep.scheduled);
+    const expected = isString(dep.expected);
+    const timingStatus = getTimingStatus(scheduled, expected, optMin);
+    const track = isRecord(dep.stop_point) ? isString(dep.stop_point.designation) : isString(dep.stop_point);
 
     return { 
         transport,
@@ -142,20 +144,21 @@ function mapDeparture(dep: unknown): Departure | null {
         timeString,
         scheduled,
         expected,
-        // timingStatus,
+        timingStatus,
         track,
     };
 }
 
-// parseDespartures(json) – Huvudfunktionen: 
+// parseDepartures(json) – Huvudfunktionen: 
 // validerar att json är ett objekt med en departures-array, 
 // kör mapDeparture på varje element 
 // och filtrerar bort alla null-värden med en type guard.
-export function parseDespartures(json: unknown): Departure[] {
-    if (typeof json !== "object" || json === null || !("departures" in json) || !Array.isArray(json.departures)) {
+export function parseDepartures(json: unknown, optMin: TimingMinutes): Departure[] {
+    if (!isRecord(json) || !Array.isArray(json.departures)) {
         return [];
     }
 
-    return json.departures.map(mapDeparture)
+    return json.departures
+        .map((dep) => mapDeparture(dep, optMin))
         .filter((dep): dep is Departure => dep !== null);
 }

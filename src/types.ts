@@ -44,9 +44,6 @@
 // filter - select one of more transport/s 
 type Transport = "bus" | "tram" | "metro" | "train" | "ferry" | "ship" | "taxi";
 
-// Will you make it in time?
-type TimingStatus = "hinner" | "spring" | "missar";
-
 // action for saving, or remove from saved and delete button
 type SendAction = "save" | "remove" | "dismiss";
 
@@ -71,6 +68,16 @@ interface LabelDeparture {
     actions: SendAction[];
 }
 
+// will you make it in time?
+export type TimingStatus = "hinner" | "spring" | "missar" | "okänd";
+
+// minutes setting
+export interface TimingMinutes {
+    walkMinutes: number;
+    runBufferMinutes?: number; 
+    nowMs?: number;
+}
+
 // list of departures
 export interface Departure {
     transport: string; 
@@ -80,7 +87,7 @@ export interface Departure {
     timeString: string;
     scheduled: string;
     expected: string;
-    timingStatus: TimingStatus[]; 
+    timingStatus: TimingStatus; 
     track: string;
 }
 
