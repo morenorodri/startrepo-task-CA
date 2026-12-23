@@ -50,7 +50,7 @@ type TimingStatus = "hinner" | "spring" | "missar";
 // action for saving, or remove from saved and delete button
 type SendAction = "save" | "remove" | "dismiss";
 
-// used for sites.json
+//* used for sites.json
 export interface NewSites {
     id: number;
     name: string;
@@ -59,19 +59,20 @@ export interface NewSites {
 // what user sends is throught input and select
 interface UserSend {
     id: number; // forgot type in id
-    searchName: string; 
+    searchedName: string; 
     timeGapMinutes: string;
 }
 
 // label button
 interface LabelDeparture {
-    id: number;
+    itemId: number;
+    siteId: number; // 
     userSend: UserSend[];
     actions: SendAction[];
 }
 
 // list of departures
-interface Departure {
+export interface Departure {
     transport: string; 
     line: string;
     destination: string;
@@ -81,7 +82,6 @@ interface Departure {
     expected: string;
     timingStatus: TimingStatus[]; 
     track: string;
-    errMessage?: string;
 }
 
 // main 

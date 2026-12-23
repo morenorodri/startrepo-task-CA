@@ -102,19 +102,27 @@
 
 
 import { fetchJSON } from "./api";
-import { parseNewSites } from "./parse";
+import { parseDespartures, parseNewSites } from "./parse";
 import { findSite } from "./utils";
 
 
+const DEPARTURES_URL = "https://transport.integration.sl.se/v1/sites/{siteId}/departures";
 const SITES_PATH = "/data/sites.json";
-const SIM_SearchedName = "GLOBEN";
+const SIM_SearchedName = "T-centralen";
+const SIM_InputNumber = 5;
 
 async function main() {
-    const sitesData = await fetchJSON(SITES_PATH);
-    const validatedSites = parseNewSites(sitesData);
-    
+    const sitesJSON = await fetchJSON(SITES_PATH);
+    const validatedSites = parseNewSites(sitesJSON);
     const siteId = findSite(validatedSites, SIM_SearchedName);
-    console.log(siteId);
+    
+    const depaturesUrl = DEPARTURES_URL.replace("{siteId}", String(siteId));
+    const departuresJSON = await fetchJSON(depaturesUrl);
+
+    console.log(departuresJSON)
+    const validatedDespartures = parseDespartures(departuresJSON);
+   
+    console.log(validatedDespartures);
 }
 
 main();
